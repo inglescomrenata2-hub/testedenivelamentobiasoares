@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Placement Test — Pop Culture Edition</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.12.1/html2pdf.bundle.min.js"></script>
+<style>
+  :root{--accent:#E24C3F;--accent-bg:#FCE9E7;--ink:#1A1A1A;--muted:#666;}
+  *{box-sizing:border-box;}
+  body{font-family:-apple-system,"Segoe UI",Calibri,Arial,sans-serif;color:var(--ink);background:#fafafa;margin:0;padding:24px 12px 60px;line-height:1.5;}
+  .wrap{max-width:820px;margin:0 auto;background:#fff;padding:36px 40px;border-radius:8px;box-shadow:0 1px 6px rgba(0,0,0,.08);}
+  h1{color:var(--accent);font-size:26px;margin:0 0 6px;}
+  h2{color:var(--accent);font-size:19px;margin:34px 0 12px;border-bottom:2px solid var(--accent-bg);padding-bottom:6px;}
+  .meta{margin:0 0 14px;font-size:14px;}
+  .meta em{color:var(--muted);}
+  .instructions{background:#fff8e6;border-left:4px solid #E8B93A;padding:10px 14px;font-size:14px;font-style:italic;color:#555;}
+  .box{background:var(--accent-bg);border-left:4px solid var(--accent);padding:14px 18px;text-align:center;color:#8A2E23;font-style:italic;font-size:14.5px;}
+  .endings{background:#f6f6f6;border:1px solid #e2e2e2;border-radius:6px;padding:14px 18px;font-size:14.5px;margin-top:10px;}
+  .endings p{margin:6px 0;}
+  table{width:100%;border-collapse:collapse;margin-top:14px;font-size:14.5px;}
+  th{background:var(--ink);color:#fff;text-align:left;padding:8px 12px;}
+  td{padding:8px 12px;border-bottom:1px solid #eee;}
+  select{padding:5px 8px;border:1px solid #ccc;border-radius:4px;font-size:14px;background:#fff;}
+  ol{padding-left:20px;}
+  ol li{margin-bottom:14px;font-size:15px;}
+  input.gap{border:none;border-bottom:2px solid #bbb;background:transparent;font-size:15px;font-family:inherit;padding:2px 4px;width:190px;color:var(--accent);font-weight:600;}
+  input.gap:focus{outline:none;border-bottom-color:var(--accent);}
+  .mc-item{margin-bottom:16px;font-size:15px;}
+  .mc-options{margin-top:4px;padding-left:18px;}
+  .mc-options label{margin-right:18px;font-size:14px;color:#444;cursor:pointer;}
+  input[type=radio]{margin-right:5px;}
+  textarea{width:100%;border:1px solid #ccc;border-radius:6px;padding:12px;font-family:inherit;font-size:14.5px;resize:vertical;}
+  input.long{width:100%;border:none;border-bottom:2px solid #bbb;background:transparent;font-size:14.5px;font-family:inherit;padding:4px 2px;margin:4px 0 10px;}
+  input.long:focus{outline:none;border-bottom-color:var(--accent);}
+  .check-btn{margin-top:14px;background:var(--accent);color:#fff;border:none;padding:9px 18px;border-radius:20px;font-size:13.5px;cursor:pointer;font-weight:600;}
+  .check-btn:hover{background:#c93b2e;}
+  .answers{margin-top:12px;background:#f4f9f4;border-left:4px solid #4a9d5b;padding:12px 16px;font-size:14px;color:#2e5c38;}
+  .hidden{display:none;}
+  .footer-actions{margin-top:40px;text-align:center;}
+  .save-btn{background:#1a7a3c;color:#fff;border:none;padding:12px 26px;border-radius:22px;font-size:15px;cursor:pointer;font-weight:700;box-shadow:0 2px 6px rgba(26,122,60,.35);}
+  .save-btn:hover{background:#146030;}
+  .save-btn:disabled{background:#9bbfa6;cursor:wait;}
+  .save-note{font-size:12.5px;color:#888;margin:10px 0 0;}
+  .pdf-name-row{margin:14px 0;display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;}
+  .pdf-name-row input{border:1px solid #ccc;border-radius:6px;padding:8px 10px;font-size:14px;font-family:inherit;width:260px;}
+  /* extras for the placement test */
+  .sub{font-size:14px;color:#555;margin:14px 0 4px;font-weight:700;}
+  .text-title{font-weight:700;color:var(--accent);margin:0 0 8px;font-size:16px;}
+  .help{font-size:13.5px;color:#666;margin:8px 0 0;}
+  .task{background:#fff;border:1px solid #e2e2e2;border-left:4px solid var(--accent);border-radius:6px;padding:12px 16px;margin:12px 0;font-size:14.5px;}
+  .task .time{float:right;color:var(--accent);font-weight:700;font-size:13px;}
+  .task p{margin:4px 0;}
+  .teacher{margin-top:36px;border:2px dashed #bbb;border-radius:8px;padding:6px 18px 18px;background:#fcfcfc;}
+  input.gap.ok{border-bottom-color:#4a9d5b;background:#eef8f0;}
+  input.gap.bad{border-bottom-color:#d9534f;background:#fdeeee;}
+  .mc-item.ok{border-left:4px solid #4a9d5b;padding-left:8px;}
+  .mc-item.bad{border-left:4px solid #d9534f;padding-left:8px;}
+  .rubric td,.rubric th{text-align:center;}
+  .rubric td:first-child,.rubric th:first-child{text-align:left;}
+  .score-line{margin:4px 0;}
+</style>
+</head>
+<body>
+<div class="wrap" id="pdfContent">
+
+  <h1>Placement Test — Pop Culture Edition 🎬</h1>
+  <p class="meta"><strong>Student:</strong> <span id="studentNameDisplay">___________</span> &nbsp;|&nbsp; <em>Reading, grammar, vocabulary and speaking — Level A1/A2 — 40 minutes</em></p>
+  <p class="instructions">Write your answers right here on the page. They save automatically. When you finish, tell your teacher.</p>
+
+  <h2>Time plan</h2>
+  <table>
+    <tr><th>Part</th><th>Time</th><th>Points</th></tr>
+    <tr><td>1. Reading</td><td>8 min</td><td>5</td></tr>
+    <tr><td>2. Grammar</td><td>15 min</td><td>20</td></tr>
+    <tr><td>3. Vocabulary</td><td>5 min</td><td>5</td></tr>
+    <tr><td>4. Speaking</td><td>10 min</td><td>with your teacher</td></tr>
+  </table>
+  <p class="help">Total: about 38 minutes. Do the test alone, without a dictionary or a translator. If you don't know an answer, guess. It's OK!</p>
+
+  <h2>Part 1 — Reading (8 min)</h2>
+  <div class="endings">
+    <p class="text-title">From Disney Channel to the World</p>
+    <p>Miley Cyrus was only 13 years old when she became Hannah Montana on Disney Channel in 2006. In the show, Miley Stewart is a normal girl at school, but at night she wears a wig and sings on stage. Every week, millions of kids watched the show after school.</p>
+    <p>Justin Bieber's story is different. He lived in a small city in Canada and posted videos on YouTube when he was a kid. A manager saw his videos, and a few years later Justin was a world star.</p>
+    <p>Today, both singers are adults and they still make music. Right now, many people are watching old shows and listening to their songs again.</p>
+  </div>
+  <p class="help">Help: <strong>wig</strong> = fake hair &nbsp;·&nbsp; <strong>manager</strong> = a person who works with an artist</p>
+  <p class="sub">Choose the correct answer.</p>
+  <div class="mc-item" data-topic="reading" data-a="a">1. How old was Miley when she became Hannah Montana?
+    <div class="mc-options">
+      <label><input type="radio" name="r1" value="a">13</label>
+      <label><input type="radio" name="r1" value="b">16</label>
+      <label><input type="radio" name="r1" value="c">20</label>
+    </div></div>
+  <div class="mc-item" data-topic="reading" data-a="b">2. What does Miley Stewart do at night?
+    <div class="mc-options">
+      <label><input type="radio" name="r2" value="a">She goes to school.</label>
+      <label><input type="radio" name="r2" value="b">She sings on stage.</label>
+      <label><input type="radio" name="r2" value="c">She watches TV.</label>
+    </div></div>
+  <div class="mc-item" data-topic="reading" data-a="a">3. Where did Justin Bieber post videos?
+    <div class="mc-options">
+      <label><input type="radio" name="r3" value="a">On YouTube</label>
+      <label><input type="radio" name="r3" value="b">On Disney Channel</label>
+      <label><input type="radio" name="r3" value="c">On the radio</label>
+    </div></div>
+  <div class="mc-item" data-topic="reading" data-a="b">4. Who saw Justin's videos?
+    <div class="mc-options">
+      <label><input type="radio" name="r4" value="a">A teacher</label>
+      <label><input type="radio" name="r4" value="b">A manager</label>
+      <label><input type="radio" name="r4" value="c">A friend</label>
+    </div></div>
+  <div class="mc-item" data-topic="reading" data-a="a">5. What are many people doing right now?
+    <div class="mc-options">
+      <label><input type="radio" name="r5" value="a">Watching old shows and listening to the songs again</label>
+      <label><input type="radio" name="r5" value="b">Going to school</label>
+      <label><input type="radio" name="r5" value="c">Moving to Canada</label>
+    </div></div>
+  <button class="check-btn no-pdf" onclick="toggle('ans1')">Show answers</button>
+  <div id="ans1" class="answers hidden">1. 13 &nbsp;|&nbsp; 2. She sings on stage. &nbsp;|&nbsp; 3. On YouTube &nbsp;|&nbsp; 4. A manager &nbsp;|&nbsp; 5. Watching old shows and listening to the songs again</div>
+
+  <h2>Part 2 — Grammar (15 min)</h2>
+  <p class="sub">A. Prepositions — write at, on, in or between.</p>
+  <ol data-topic="prep">
+    <li>The Gossip Girl party is <input class="gap" data-a="on"> Saturday.</li>
+    <li>Serena arrives <input class="gap" data-a="at"> 8:00.</li>
+    <li>Blair lives <input class="gap" data-a="in"> New York.</li>
+    <li>Chuck sits <input class="gap" data-a="between"> Blair and Serena.</li>
+  </ol>
+  <p class="sub">B. Present simple and present continuous — complete the sentences.</p>
+  <ol data-topic="pres">
+    <li>Serena usually <input class="gap" data-a="wears"> (wear) beautiful dresses.</li>
+    <li>Look! Miley <input class="gap" data-a="is singing"> (sing) on TV right now.</li>
+    <li>Justin <input class="gap" data-a="doesn't live|does not live"> (not / live) in my city.</li>
+    <li><input class="gap" data-a="Do"> you watch Pretty Little Liars every week?</li>
+    <li>The girls <input class="gap" data-a="are talking"> (talk) about A at the moment.</li>
+  </ol>
+  <p class="sub">C. Past simple — complete the sentences.</p>
+  <ol data-topic="past">
+    <li>Hannah Montana <input class="gap" data-a="started"> (start) in 2006.</li>
+    <li>Aria <input class="gap" data-a="saw"> (see) a message from A.</li>
+    <li>Blair <input class="gap" data-a="went"> (go) to the party last night.</li>
+    <li>Chuck <input class="gap" data-a="didn't tell|did not tell"> (not / tell) the truth.</li>
+    <li><input class="gap" data-a="Did"> Justin post videos on YouTube when he was a kid?</li>
+  </ol>
+  <p class="sub">D. Past continuous — complete the sentences.</p>
+  <ol data-topic="pastcont">
+    <li>At 8 p.m., Serena <input class="gap" data-a="was dancing"> (dance) at the party.</li>
+    <li>The girls <input class="gap" data-a="were watching"> (watch) TV when A sent a text.</li>
+    <li>I <input class="gap" data-a="wasn't sleeping|was not sleeping"> (not / sleep) when you called.</li>
+  </ol>
+  <p class="sub">E. Pronouns — write the correct pronoun.</p>
+  <ol data-topic="pron">
+    <li>Serena has a new phone. <input class="gap" data-a="Her"> phone is pink.</li>
+    <li>Miley and Justin are famous. Fans love <input class="gap" data-a="them">.</li>
+    <li>My friend and I love Gossip Girl. <input class="gap" data-a="We"> watch it every Friday.</li>
+  </ol>
+  <button class="check-btn no-pdf" onclick="toggle('ans2')">Show answers</button>
+  <div id="ans2" class="answers hidden">1. on &nbsp;|&nbsp; 2. at &nbsp;|&nbsp; 3. in &nbsp;|&nbsp; 4. between &nbsp;|&nbsp; 5. wears &nbsp;|&nbsp; 6. is singing &nbsp;|&nbsp; 7. doesn't live &nbsp;|&nbsp; 8. Do &nbsp;|&nbsp; 9. are talking &nbsp;|&nbsp; 10. started &nbsp;|&nbsp; 11. saw &nbsp;|&nbsp; 12. went &nbsp;|&nbsp; 13. didn't tell &nbsp;|&nbsp; 14. Did &nbsp;|&nbsp; 15. was dancing &nbsp;|&nbsp; 16. were watching &nbsp;|&nbsp; 17. wasn't sleeping &nbsp;|&nbsp; 18. Her &nbsp;|&nbsp; 19. them &nbsp;|&nbsp; 20. We</div>
+
+  <h2>Part 3 — Vocabulary (5 min)</h2>
+  <p class="sub">Choose the correct word.</p>
+  <div class="mc-item" data-topic="vocab" data-a="a">1. I watch one ___ of Pretty Little Liars every night.
+    <div class="mc-options">
+      <label><input type="radio" name="v1" value="a">episode</label>
+      <label><input type="radio" name="v1" value="b">album</label>
+      <label><input type="radio" name="v1" value="c">concert</label>
+    </div></div>
+  <div class="mc-item" data-topic="vocab" data-a="b">2. Miley Cyrus has a new ___ with 12 songs.
+    <div class="mc-options">
+      <label><input type="radio" name="v2" value="a">actor</label>
+      <label><input type="radio" name="v2" value="b">album</label>
+      <label><input type="radio" name="v2" value="c">ticket</label>
+    </div></div>
+  <div class="mc-item" data-topic="vocab" data-a="a">3. Many ___ wait outside the concert to see Justin Bieber.
+    <div class="mc-options">
+      <label><input type="radio" name="v3" value="a">fans</label>
+      <label><input type="radio" name="v3" value="b">teachers</label>
+      <label><input type="radio" name="v3" value="c">doctors</label>
+    </div></div>
+  <div class="mc-item" data-topic="vocab" data-a="c">4. Don't tell anyone! It's a ___.
+    <div class="mc-options">
+      <label><input type="radio" name="v4" value="a">lesson</label>
+      <label><input type="radio" name="v4" value="b">message</label>
+      <label><input type="radio" name="v4" value="c">secret</label>
+    </div></div>
+  <div class="mc-item" data-topic="vocab" data-a="c">5. Blair wears a beautiful ___ to the party.
+    <div class="mc-options">
+      <label><input type="radio" name="v5" value="a">season</label>
+      <label><input type="radio" name="v5" value="b">singer</label>
+      <label><input type="radio" name="v5" value="c">dress</label>
+    </div></div>
+  <button class="check-btn no-pdf" onclick="toggle('ans3')">Show answers</button>
+  <div id="ans3" class="answers hidden">1. episode &nbsp;|&nbsp; 2. album &nbsp;|&nbsp; 3. fans &nbsp;|&nbsp; 4. secret &nbsp;|&nbsp; 5. dress</div>
+
+  <h2>Part 4 — Speaking (10 min, with your teacher)</h2>
+  <p>Your teacher asks the questions. Answer with full sentences. Take your time!</p>
+  <div class="task"><span class="time">2 min</span><p><strong>Task 1 — About you</strong></p><p>Where do you live? What do you study? What do you usually do every day?</p></div>
+  <div class="task"><span class="time">3 min</span><p><strong>Task 2 — Your favorites</strong></p><p>Talk about your favorite TV show, singer or character (Pretty Little Liars, Gossip Girl, Disney Channel, Miley Cyrus, Justin Bieber... or your own choice!). Who is it? Why do you like it?</p></div>
+  <div class="task"><span class="time">2 min</span><p><strong>Task 3 — Right now</strong></p><p>What are you doing right now? What are the people near you doing?</p></div>
+  <div class="task"><span class="time">3 min</span><p><strong>Task 4 — The past</strong></p><p>Tell me about the last episode, movie or video you watched. What happened? What did you do yesterday? What were you doing at 8 p.m. yesterday?</p></div>
+
+  <div class="teacher no-pdf">
+    <h2>Área da professora</h2>
+    <p><strong>Speaking — rubrica (0 a 3 por critério):</strong></p>
+    <table class="rubric">
+      <tr><th>Critério</th><th>0</th><th>1</th><th>2</th><th>3</th></tr>
+      <tr><td>Grammar (tenses)</td><td><input type="radio" name="sp1" value="0"></td><td><input type="radio" name="sp1" value="1"></td><td><input type="radio" name="sp1" value="2"></td><td><input type="radio" name="sp1" value="3"></td></tr>
+      <tr><td>Vocabulary</td><td><input type="radio" name="sp2" value="0"></td><td><input type="radio" name="sp2" value="1"></td><td><input type="radio" name="sp2" value="2"></td><td><input type="radio" name="sp2" value="3"></td></tr>
+      <tr><td>Fluency</td><td><input type="radio" name="sp3" value="0"></td><td><input type="radio" name="sp3" value="1"></td><td><input type="radio" name="sp3" value="2"></td><td><input type="radio" name="sp3" value="3"></td></tr>
+      <tr><td>Understanding and pronunciation</td><td><input type="radio" name="sp4" value="0"></td><td><input type="radio" name="sp4" value="1"></td><td><input type="radio" name="sp4" value="2"></td><td><input type="radio" name="sp4" value="3"></td></tr>
+    </table>
+    <p class="help">0 = não consegue · 1 = muito limitado, com muitas pausas e erros · 2 = consegue com alguns erros · 3 = claro e quase sem erros</p>
+    <p><strong>Observações:</strong></p>
+    <textarea rows="4" placeholder="Anotações da professora..."></textarea>
+    <button class="check-btn" onclick="checkScore()">Calcular nota</button>
+    <div id="scoreBox" class="answers hidden"></div>
+  </div>
+
+  <div class="footer-actions no-pdf">
+    <p class="save-note">💾 Your answers are saved automatically in this browser while you type.</p>
+    <div class="pdf-name-row">
+      <label for="studentNameInput" style="font-size:13.5px;color:#555;">Your name (appears on the PDF):</label>
+      <input type="text" id="studentNameInput" placeholder="e.g. Beatriz">
+    </div>
+    <button class="save-btn" id="saveBtn" onclick="saveAsPDF()">💾 Save as PDF</button>
+  </div>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'placement_test_bia_v1';
+
+  function getFields(){
+    return Array.from(document.querySelectorAll('#pdfContent input, #pdfContent select, #pdfContent textarea'));
+  }
+  function saveAnswers(){
+    const data = {};
+    getFields().forEach((el, i) => {
+      if(el.type === 'radio'){ if(el.checked) data['radio_' + el.name] = el.value; }
+      else { data['f' + i] = el.value; }
+    });
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+  }
+  function loadAnswers(){
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if(!raw) return;
+    const data = JSON.parse(raw);
+    getFields().forEach((el, i) => {
+      if(el.type === 'radio'){ if(data['radio_' + el.name] === el.value) el.checked = true; }
+      else if(('f' + i) in data){ el.value = data['f' + i]; }
+    });
+  }
+  function toggle(id){ document.getElementById(id).classList.toggle('hidden'); }
+  function autoGrow(el){ el.style.height = 'auto'; el.style.height = (el.scrollHeight + 4) + 'px'; }
+  document.querySelectorAll('textarea').forEach(t => t.addEventListener('input', () => autoGrow(t)));
+
+  const nameInput = document.getElementById('studentNameInput');
+  const nameDisplay = document.getElementById('studentNameDisplay');
+  nameInput.addEventListener('input', () => {
+    nameDisplay.textContent = nameInput.value.trim() || '___________';
+  });
+
+  document.addEventListener('input', saveAnswers);
+  document.addEventListener('change', saveAnswers);
+  window.addEventListener('load', () => {
+    loadAnswers();
+    document.querySelectorAll('textarea').forEach(t => autoGrow(t));
+    nameDisplay.textContent = nameInput.value.trim() || '___________';
+  });
+
+  function saveAsPDF(){
+    const btn = document.getElementById('saveBtn');
+    btn.disabled = true; btn.textContent = '⏳ Creating PDF...';
+    const noPdfEls = document.querySelectorAll('.no-pdf');
+    noPdfEls.forEach(el => el.style.visibility = 'hidden');
+    const el = document.getElementById('pdfContent');
+    const name = nameInput.value.trim() || 'student';
+    const fileName = STORAGE_KEY + '_' + name.replace(/[^a-z0-9]+/gi, '_') + '.pdf';
+    const opt = {
+      margin: [10, 10, 10, 10], filename: fileName,
+      image: { type: 'jpeg', quality: 0.98 },
+      html2canvas: { scale: 2, useCORS: true },
+      jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' },
+      pagebreak: { mode: ['avoid-all', 'css', 'legacy'] }
+    };
+    html2pdf().set(opt).from(el).save().then(() => {
+      noPdfEls.forEach(el => el.style.visibility = ''); btn.disabled = false; btn.textContent = '💾 Save as PDF';
+    }).catch(() => {
+      noPdfEls.forEach(el => el.style.visibility = ''); btn.disabled = false; btn.textContent = '💾 Save as PDF';
+      alert('Could not create the PDF. Try again or use Ctrl+P / Cmd+P.');
+    });
+  }
+
+  // ---- score check (teacher) ----
+  function norm(s){ return (s || '').toLowerCase().replace(/[’‘`]/g, "'").replace(/[.!?]+$/, '').replace(/\s+/g, ' ').trim(); }
+  const TOPICS = {
+    reading:  ['Reading', 5],
+    prep:     ['Prepositions', 4],
+    pres:     ['Present simple / continuous', 5],
+    past:     ['Past simple', 5],
+    pastcont: ['Past continuous', 3],
+    pron:     ['Pronouns', 3],
+    vocab:    ['Vocabulary', 5]
+  };
+  function checkScore(){
+    const got = {}; Object.keys(TOPICS).forEach(k => got[k] = 0);
+    document.querySelectorAll('input.gap[data-a]').forEach(inp => {
+      const t = inp.closest('[data-topic]').dataset.topic;
+      const ok = inp.dataset.a.split('|').map(norm).includes(norm(inp.value));
+      inp.classList.remove('ok', 'bad'); inp.classList.add(ok ? 'ok' : 'bad');
+      if(ok) got[t]++;
+    });
+    document.querySelectorAll('.mc-item[data-a]').forEach(item => {
+      const t = item.dataset.topic;
+      const chosen = item.querySelector('input:checked');
+      const ok = !!chosen && chosen.value === item.dataset.a;
+      item.classList.remove('ok', 'bad'); item.classList.add(ok ? 'ok' : 'bad');
+      if(ok) got[t]++;
+    });
+    const gr = got.prep + got.pres + got.past + got.pastcont + got.pron;
+    const written = got.reading + gr + got.vocab;
+    let sp = 0, spDone = true;
+    ['sp1', 'sp2', 'sp3', 'sp4'].forEach(n => {
+      const c = document.querySelector('input[name="' + n + '"]:checked');
+      if(c) sp += parseInt(c.value, 10); else spDone = false;
+    });
+    const max = 30 + (spDone ? 12 : 0);
+    const pct = (written + (spDone ? sp : 0)) / max;
+    let band = pct < 0.30 ? 'A1' : pct < 0.55 ? 'A1+ / início do A2' : pct < 0.80 ? 'A2' : 'A2+ (pronta para começar o B1)';
+    let html = '<p class="score-line"><strong>Nota escrita: ' + written + ' / 30</strong></p>';
+    Object.keys(TOPICS).forEach(k => {
+      html += '<p class="score-line">• ' + TOPICS[k][0] + ': ' + got[k] + ' / ' + TOPICS[k][1] + '</p>';
+    });
+    html += '<p class="score-line"><strong>Speaking: ' + (spDone ? sp + ' / 12' : 'preencha a rubrica') + '</strong></p>';
+    html += '<p class="score-line"><strong>Total: ' + (written + (spDone ? sp : 0)) + ' / ' + max + '</strong></p>';
+    html += '<p class="score-line"><strong>Nível sugerido: ' + band + '</strong></p>';
+    html += '<p class="help">Referência indicativa. Combine com o que você observou em aula. Os tópicos com menos de 60% mostram o que revisar primeiro.</p>';
+    const box = document.getElementById('scoreBox');
+    box.innerHTML = html; box.classList.remove('hidden');
+  }
+</script>
+</body>
+</html>
